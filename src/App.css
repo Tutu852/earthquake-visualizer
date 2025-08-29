@@ -1,0 +1,140 @@
+/* Overall Layout */
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  font-family: Arial, sans-serif;
+}
+
+/* Header */
+.header {
+  background: #1e3a8a;
+  color: white;
+  padding: 12px 20px;
+  font-size: 10px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+.header-content{
+  display: flex;
+  justify-content: space-between;
+  
+}
+.dark-button{
+  margin-top: 15px;
+}
+
+
+/* Main Content Layout */
+.content {
+  display: flex;
+  flex: 1;               
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 320px;
+  background: #f9fafb;
+  padding: 15px;
+  border-right: 1px solid #ddd;
+  overflow-y: auto;
+}
+
+.sidebar h2 {
+  margin: 15px 0 10px 0;
+  font-size: 16px;
+  color: #333;
+}
+
+/* Filter */
+.filter-container {
+  margin-bottom: 15px;
+}
+
+.filter-container label {
+  font-weight: bold;
+  margin-right: 8px;
+}
+
+.filter-container select {
+  padding: 6px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+/* Earthquake List */
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar li {
+  margin-bottom: 10px;
+  padding: 10px;
+  background: #fff;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+}
+.font{
+  color: #000000;
+}
+
+.sidebar li strong {
+  color: #1e3a8a;
+}
+
+/* Map */
+.map-section {
+  flex: 1;
+  height: 100%;
+}
+body.dark .font {
+  color: #f5f5f5; 
+}
+body.dark .sidebar li {
+  background: #333;
+  border: 1px solid #444;
+  color: #eee;
+}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 768px) {
+  .content {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: 40vh;
+    border-right: none;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .map-section {
+    height: 60vh;
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebar {
+    height: 45vh;
+  }
+  .map-section {
+    height: 55vh;
+  }
+}
